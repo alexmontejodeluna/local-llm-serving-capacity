@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llm-serving-capacity"
+version = "0.1.0"
+description = "How many requests per minute a local text-to-SQL model serves on 2 CPU cores, and what prompt caching and worker layout change."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+# Needed only to re-run the timings; the reports and the simulator work from the committed results.
+llm = [
+  "local-text-to-sql-eval @ git+https://github.com/alexmontejodeluna/local-text-to-sql-eval@dde0beada5895718d4b5b20afb26d097dbff0b92",
+  "llama-cpp-python==0.3.16",
+]
+dev = ["pytest>=8"]
+
+[project.scripts]
+servecap = "servecap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
